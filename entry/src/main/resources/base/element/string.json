@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "儿童生长记录与提醒应用"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "儿童生长记录"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "生长记录"
+    },
+    {
+      "name": "app_name",
+      "value": "生长记录"
+    },
+    {
+      "name": "permission_reason",
+      "value": "用于发送定期测量提醒通知"
+    }
+  ]
+}

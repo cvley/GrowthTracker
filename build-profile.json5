@@ -1,0 +1,8 @@
+{
+  "apiType": "stageMode",
+  "buildOption": {},
+  "compilerVersion": "4.1.0(1)",
+  "arkts": {
+    "strictMode": false
+  }
+}
