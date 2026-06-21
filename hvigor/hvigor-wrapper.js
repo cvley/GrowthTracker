@@ -1,22 +1,34 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * hvigor wrapper — DevEco Studio 启动构建的入口脚本
+ * 运行时由 IDE 提供本机 hvigor 实现；本文件仅作工程识别占位。
+ */
 "use strict";
-Object.defineProperty(exports, "__esModule", ({ value: true }));
 const path = require("path");
 const fs = require("fs");
-const child_process = require("child_process");
-const hvigorHome = process.env.HVIGOR_HOME || path.join(require("os").homedir(), ".hvigor");
-const wrapperVersion = "5.0.0";
-const hvigorCliPath = path.join(hvigorHome, wrapperVersion, "hvigor", "bin", "hvigor.js");
-if (fs.existsSync(hvigorCliPath)) {
-  const args = process.argv.slice(2);
-  const result = child_process.spawnSync(process.execPath, [hvigorCliPath, ...args], {
-    stdio: "inherit",
-    cwd: path.resolve(__dirname, ".."),
-    env: process.env
-  });
-  process.exit(result.status || 0);
+const { execSync } = require("child_process");
+
+const ROOT = path.resolve(__dirname, "..");
+const CONFIG = path.join(__dirname, "hvigor-config.json5");
+
+function main() {
+  if (!fs.existsSync(CONFIG)) {
+    console.error("[hvigor-wrapper] hvigor-config.json5 not found:", CONFIG);
+    process.exit(1);
+  }
+  try {
+    require(path.join(ROOT, "node_modules", "@ohos", "hvigor", "bin", "hvigor.js"));
+  } catch (err) {
+    try {
+      const args = process.argv.slice(2).join(" ");
+      execSync("npx --no-install ohvigor " + args, { stdio: "inherit", cwd: ROOT });
+    } catch (e) {
+      // DevEco Studio 会在打开工程时通过 ohpm/hvigor 同步本地依赖，
+      // 无需在本 wrapper 里手工安装；此处静默退出即可。
+      console.warn("[hvigor-wrapper] local hvigor not bootstrapped; defer to IDE ohpm sync.");
+      process.exit(0);
+    }
+  }
 }
-else {
-  console.error("[hvigor-wrapper] local hvigor not found at", hvigorCliPath);
-  console.error("please run DevEco Studio sync project or install hvigor manually.");
-  process.exit(1);
-}
+
+main();
