@@ -1,0 +1,8 @@
+{
+  "name": "growthtracker",
+  "version": "1.0.0",
+  "hvigorVersion": "5.0.0",
+  "dependencies": {
+    "@ohos/hvigor-ohos-plugin": "5.0.0"
+  }
+}

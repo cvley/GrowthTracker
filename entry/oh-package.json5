@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "儿童生长记录与提醒应用 - 主模块",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {}
+}

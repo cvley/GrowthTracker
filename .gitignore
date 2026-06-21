@@ -1,0 +1,22 @@
+# Build output
+/build/
+/entry/build/
+/AppScope/build/
+*/build/
+*.hap
+*.app
+*.bin
+
+# Generated
+.hvigor/
+.ohpm/
+oh_modules/
+*.so
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local config
+local.properties
+signing-configs/
